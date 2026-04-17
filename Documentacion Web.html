@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm;
+            background-color: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+        }
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-bottom: 5px solid #27ae60;
+        }
+        .section {
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+        h1 { margin: 0; font-size: 22pt; }
+        h2 { color: #2c3e50; border-left: 5px solid #27ae60; padding-left: 10px; margin-top: 30px; font-size: 16pt; }
+        h3 { color: #2980b9; font-size: 13pt; }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+            font-size: 10pt;
+        }
+        th {
+            background-color: #f2f2f2;
+            color: #2c3e50;
+        }
+        .docstring {
+            background-color: #ebf5fb;
+            border-left: 5px solid #3498db;
+            padding: 15px;
+            margin: 10px 0;
+            font-style: italic;
+            font-size: 10pt;
+        }
+        ul { font-size: 10pt; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Documentación Técnica: Actividad 5.3</h1>
+        <p>Comparación de Optimización y Rendimiento en Python (ISS Tracker)</p>
+        <p>Fecha de Entrega: 10/04/2026</p>
+    </div>
+
+    <div class="section">
+        <h2>1. Introducción</h2>
+        <p>Este documento constituye la documentación externa requerida para el ejercicio de comparación de optimización. Se detalla el funcionamiento de la aplicación "ISS Tracker", centrada en la eficiencia algorítmica y el análisis de rendimiento mediante herramientas estándar de Python.</p>
+    </div>
+
+    <div class="section">
+        <h2>2. Requisitos del Sistema</h2>
+        <ul>
+            <li><strong>Lenguaje:</strong> Python 3.x</li>
+            <li><strong>Librerías:</strong> <code>tkinter</code> (GUI), <code>requests</code> (Red), <code>cProfile</code> (Profiling).</li>
+            <li><strong>API Externa:</strong> OpenNotify ISS API.</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>3. Documentación de Funciones (Autodoc)</h2>
+        
+        <h3>Módulo: <code>obtener_datos_no_optimizado</code></h3>
+        <div class="docstring">
+            <strong>Propósito:</strong> Demostrar técnicas de programación ineficientes.<br>
+            <strong>Implementación:</strong> Utiliza una carga de trabajo artificial mediante la creación de una lista de 1,000,000 de elementos y búsquedas lineales.<br>
+            <strong>Retorno:</strong> Diccionario con coordenadas geográficas.
+        </div>
+
+        <h3>Módulo: <code>obtener_datos_optimizado</code></h3>
+        <div class="docstring">
+            <strong>Propósito:</strong> Recuperar datos con la menor latencia de procesamiento posible.<br>
+            <strong>Implementación:</strong> Acceso directo a diccionarios (O(1)) y eliminación de redundancias de cálculo.<br>
+            <strong>Retorno:</strong> Diccionario con coordenadas geográficas.
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>4. Análisis Comparativo</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Métrica</th>
+                    <th>Versión No Optimizada</th>
+                    <th>Versión Optimizada</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Complejidad Temporal</td>
+                    <td>O(N) por bucles basura</td>
+                    <td>O(1) (solo red)</td>
+                </tr>
+                <tr>
+                    <td>Uso de Memoria</td>
+                    <td>Elevado (Lista masiva)</td>
+                    <td>Mínimo</td>
+                </tr>
+                <tr>
+                    <td>Llamadas cProfile</td>
+                    <td>Gran volumen en métodos de lista</td>
+                    <td>Limitadas a peticiones HTTP</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>5. Conclusiones de Rendimiento</h2>
+        <p>A través del uso de <code>cProfile</code>, se observa que la optimización no solo reduce el tiempo de espera del usuario, sino que libera recursos críticos del sistema, permitiendo que la aplicación escale de manera eficiente en entornos con recursos limitados.</p>
+    </div>
+
+    <div style="margin-top: 50px; text-align: center; font-size: 9pt; color: #95a5a6;">
+        <p>Desarrollado según los estándares de Clean Code y Documentación Sphinx.</p>
+    </div>
+</body>
+</html>
